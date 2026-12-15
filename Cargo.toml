@@ -7,9 +7,21 @@ license = "MIT"
 repository = "https://github.com/semanavasco/waypane"
 documentation = "https://semanavasco.com/waypane"
 homepage = "https://semanavasco.com/waypane"
-readme = "../../README.md"
+readme = "./README.md"
 keywords = ["wayland", "lua", "gtk4", "widgets", "unixporn"]
 categories = ["command-line-utilities", "gui"]
 rust-version = "1.92.0"
 
 [dependencies]
+clap = { version = "4.6.1", features = ["derive"] }
+gtk4 = "0.11.5"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
