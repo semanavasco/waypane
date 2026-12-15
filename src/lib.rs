@@ -3,3 +3,4 @@
 //! The API is unstable.
 
 pub mod cli;
+pub mod error;
