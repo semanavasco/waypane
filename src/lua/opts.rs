@@ -118,15 +118,7 @@ impl TableExt for mlua::Table {
                         hint: None,
                     }))
                 }
-                other
-                    if let Some(cfg) =
-                        other.downcast_ref::<ConfigError>().or_else(|| {
-                            match other.downcast_ref::<Error>() {
-                                Some(Error::Config(cfg)) => Some(cfg),
-                                _ => None,
-                            }
-                        }) =>
-                {
+                other if let Some(cfg) = ConfigError::from_mlua(other) => {
                     let mut cfg = cfg.clone();
                     cfg.path.insert(0, Segment::Field(key.into()));
                     Err(Error::Config(cfg))

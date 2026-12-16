@@ -28,6 +28,18 @@ pub enum Error {
     Lua(#[from] mlua::Error),
 }
 
+impl Error {
+    /// Prepend a [`Segment::Type`] to the field path when this error is an [`Error::Config`].
+    ///
+    /// Non-config errors are returned unchanged.
+    pub fn with_type(mut self, ty: impl Into<String>) -> Self {
+        if let Error::Config(ref mut cfg) = self {
+            cfg.path.insert(0, Segment::Type(ty.into()));
+        }
+        self
+    }
+}
+
 impl From<Error> for mlua::Error {
     fn from(value: Error) -> Self {
         match value {
@@ -48,6 +60,18 @@ pub struct ConfigError {
     pub msg: String,
     /// A hint for the user on how to fix the error, if known.
     pub hint: Option<String>,
+}
+
+impl ConfigError {
+    /// Extract a nested [`ConfigError`] carried inside an [`mlua::Error`] (through
+    /// `ExternalError`, `CallbackError`, `BadArgument`, or `WithContext`).
+    pub fn from_mlua(err: &mlua::Error) -> Option<&Self> {
+        err.downcast_ref::<Self>()
+            .or_else(|| match err.downcast_ref::<Error>() {
+                Some(Error::Config(cfg)) => Some(cfg),
+                _ => None,
+            })
+    }
 }
 
 impl Display for ConfigError {
