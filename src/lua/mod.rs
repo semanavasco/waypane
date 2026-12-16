@@ -1,5 +1,7 @@
 //! Lua runtime creation and config file loading.
 
+pub mod opts;
+
 use std::path::Path;
 
 use mlua::{Lua, Table, Value};

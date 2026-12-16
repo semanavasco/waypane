@@ -38,7 +38,7 @@ impl From<Error> for mlua::Error {
 }
 
 /// A problem with the user's config: a missing field, a wrong type, an unknown key, etc.
-#[derive(Debug, thiserror::Error)]
+#[derive(Debug, Clone, thiserror::Error)]
 pub struct ConfigError {
     /// The location in the config file where the error occurred, if known.
     pub location: Option<Location>,
@@ -83,14 +83,14 @@ impl Display for ConfigError {
 }
 
 /// A location in a config file, used for error reporting.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Location {
     pub file: String,
     pub line: u32,
 }
 
 /// A segment in a config path, used for error reporting.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub enum Segment {
     /// A type name, e.g., "Label" or "Button".
     Type(String),
