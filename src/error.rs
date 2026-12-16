@@ -19,8 +19,22 @@ pub enum Error {
         source: std::io::Error,
     },
 
+    /// A Glib/GTK error, carrying the underlying Glib error.
     #[error(transparent)]
     Glib(#[from] gtk4::glib::Error),
+
+    /// A Lua error, carrying the underlying Lua error.
+    #[error(transparent)]
+    Lua(#[from] mlua::Error),
+}
+
+impl From<Error> for mlua::Error {
+    fn from(value: Error) -> Self {
+        match value {
+            Error::Lua(e) => e,
+            other => mlua::Error::external(other),
+        }
+    }
 }
 
 /// A problem with the user's config: a missing field, a wrong type, an unknown key, etc.

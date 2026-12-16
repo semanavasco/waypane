@@ -1,9 +1,11 @@
 use clap::Parser;
 use gtk4::glib::ExitCode;
 
-use waypane::cli;
+use waypane::{cli, sys};
 
 fn main() -> ExitCode {
+    sys::init_locale();
+
     let args = cli::Args::parse();
 
     match args.command {
